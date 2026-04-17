@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habilitação</title>
+  <style>
+
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: #e8e8ec;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: #e8e8ec;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ══════════════════════════════════════════
+       HEADER
+       Cantos inferiores arredondados — igual à imagem
+    ══════════════════════════════════════════ */
+    .header {
+      background: #1a2c6e;
+      border-radius: 0 0 20px 20px;
+      /* clamp(mínimo, fluido, máximo) → escala com a largura da tela */
+      padding: clamp(10px, 2.5vw, 12px) clamp(12px, 4vw, 16px)
+               clamp(12px, 2.8vw, 14px) clamp(12px, 4vw, 16px);
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 3vw, 14px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .btn-back {
+      width:     clamp(32px, 9vw, 38px);
+      height:    clamp(32px, 9vw, 38px);
+      min-width: clamp(32px, 9vw, 38px);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .h-title {
+      font-size: clamp(15px, 4.5vw, 20px);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+      /* impede que o título quebre em 2 linhas em telas pequenas */
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .h-sub {
+      font-size: clamp(10px, 3vw, 12px);
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 3px;
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ══════════════════════════════════════════
+       BARRA DE AVISO
+    ══════════════════════════════════════════ */
+    .aviso {
+      background: #fff;
+      padding: clamp(7px, 2vw, 9px) clamp(10px, 3vw, 16px);
+      font-size: clamp(11px, 3.2vw, 13px);
+      color: #333;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .aviso a { color: #1a73e8; text-decoration: none; }
+
+    /* ══════════════════════════════════════════
+       CAROUSEL
+    ══════════════════════════════════════════ */
+    .c-outer {
+      background: #ffffff;
+      padding: clamp(8px, 2.5vw, 12px) clamp(8px, 2.5vw, 12px) 0;
+    }
+
+    .c-window {
+      overflow: hidden;
+      border-radius: clamp(5px, 1.5vw, 7px);
+    }
+
+    .c-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      /* proporção de documento: mín 400px · preferida 72vh · máx 680px */
+      height: clamp(400px, 72vh, 680px);
+      background: #1a2c6e;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.55));
+      color: #fff;
+      padding: clamp(16px, 4vw, 24px) clamp(12px, 3vw, 16px) clamp(10px, 2.5vw, 14px);
+      font-size: clamp(12px, 3.2vw, 14px);
+      font-weight: 500;
+    }
+
+    /* ══════════════════════════════════════════
+       DOTS
+    ══════════════════════════════════════════ */
+    .dots {
+      background: #e8e8ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(7px, 2.5vw, 10px);
+      padding: clamp(12px, 3.5vw, 16px) 0 clamp(13px, 3.8vw, 18px);
+    }
+
+    .dot {
+      width:  clamp(7px, 2.2vw, 9px);
+      height: clamp(7px, 2.2vw, 9px);
+      border-radius: 50%;
+      border: 2px solid #1a2c6e;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .dot.on { background: #1a2c6e; }
+
+    /* ══════════════════════════════════════════
+       MENU DE AÇÕES
+    ══════════════════════════════════════════ */
+    .menu {
+      background: #e8e8ec;
+      padding: clamp(6px, 2vw, 8px) clamp(12px, 4vw, 18px) clamp(60px, 16vw, 100px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 3vw, 14px);
+      flex: 1;
+    }
+
+    .item {
+      background: #ffffff;
+      border: none;
+      border-radius: clamp(12px, 3.5vw, 16px);
+      padding: clamp(15px, 4vw, 24px) clamp(16px, 5vw, 26px);
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 4.5vw, 22px);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .item svg {
+      width:  clamp(22px, 6.5vw, 30px);
+      height: clamp(22px, 6.5vw, 30px);
+      fill: #1a2c6e;
+      flex-shrink: 0;
+    }
+
+    .item .label {
+      font-size: clamp(13px, 4vw, 17px);
+      color: #1a2c6e;
+      font-weight: 400;
+    }
+
+    /* ══════════════════════════════════════════
+       BREAKPOINT — telas muito pequenas (< 360px)
+       Ex: iPhone SE 1ª gen, Android compacto
+    ══════════════════════════════════════════ */
+    @media (max-width: 360px) {
+      .h-title { font-size: 15px; }
+      .h-sub   { font-size: 10px; }
+      .aviso   { font-size: 11px; padding: 7px 10px; }
+      .slide   { height: clamp(320px, 62vh, 480px); }
+      .item    { padding: 14px 16px; gap: 12px; }
+      .item svg   { width: 22px; height: 22px; }
+      .item .label { font-size: 13px; }
+    }
+
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <button class="btn-back" aria-label="Voltar">
+      <!-- Chevron SVG — renderiza igual em todos os navegadores -->
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+    <div>
+      <div class="h-title">HABILITAÇÃO</div>
+      <div class="h-sub" id="clock">Carregando...</div>
+    </div>
+  </div>
+
+  <!-- ═══ AVISO ═══ -->
+  <div class="aviso">
+    Verifique autenticidade do QR Code com o app <a href="#">Vio</a>
+  </div>
+
+  <!-- ═══ CAROUSEL ═══ -->
+  <div class="c-outer">
+    <div class="c-window">
+      <div class="c-track" id="track">
+
+        <!-- Slide 1 — frente do documento -->
+        <div class="slide">
+          <img src="https://picsum.photos/seed/doc1/480/480" alt="Frente do documento"/>
+          <div class="slide-caption">Frente do documento</div>
+        </div>
+
+        <!-- Slide 2 — dados pessoais -->
+        <div class="slide">
+          <img src="https://picsum.photos/seed/doc2/480/480" alt="Dados pessoais"/>
+          <div class="slide-caption">Dados pessoais</div>
+        </div>
+
+        <!-- Slide 3 — validade -->
+        <div class="slide">
+          <img src="https://picsum.photos/seed/doc3/480/480" alt="Validade"/>
+          <div class="slide-caption">Validade</div>
+        </div>
+
+        <!-- Slide 4 — QR Code -->
+        <div class="slide">
+          <img src="https://picsum.photos/seed/doc4/480/480" alt="QR Code"/>
+          <div class="slide-caption">QR Code</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DOTS ═══ -->
+  <div class="dots" id="dotsEl"></div>
+
+  <!-- ═══ MENU ═══ -->
+  <div class="menu">
+
+    <!-- 1. Histórico -->
+    <button class="item">
+      <svg viewBox="0 0 24 24">
+        <!-- badge / ID card com pessoa -->
+        <path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4
+                 c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9
+                 c0-1.1-.9-2-2-2zm-7 0h-2V4h2v3zm-1 7c1.1 0 2 .9 2 2
+                 s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm4 6H8v-.57c0-.81.48-1.53
+                 1.22-1.85.85-.37 1.79-.58 2.78-.58s1.93.21 2.78.58
+                 c.74.32 1.22 1.04 1.22 1.85V20z"/>
+      </svg>
+      <span class="label">Histórico de emissões da CNH</span>
+    </button>
+
+    <!-- 2. Exportar -->
+    <button class="item">
+      <svg viewBox="0 0 24 24">
+        <!-- documento com seta para direita -->
+        <path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12
+                 c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z
+                 M4 6H2v16c0 1.1.9 2 2 2h16v-2H4V6zm12 6l-4-4v3H8
+                 v2h4v3l4-4z"/>
+      </svg>
+      <span class="label">Exportar</span>
+    </button>
+
+    <!-- 3. Remover -->
+    <button class="item">
+      <svg viewBox="0 0 24 24">
+        <!-- lixeira -->
+        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z
+                 M19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+      </svg>
+      <span class="label">Remover</span>
+    </button>
+
+    <!-- 4. Copiar QR Code -->
+    <button class="item">
+      <svg viewBox="0 0 24 24">
+        <!-- dois quadrados (copiar) -->
+        <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8
+                 c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9
+                 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+      </svg>
+      <span class="label">Copiar QR Code</span>
+    </button>
+
+  </div><!-- fim .menu -->
+
+</div><!-- fim .app -->
+
+<script>
+  /* Registra a data/hora exata de abertura da página — não atualiza */
+  (function() {
+    const d = new Date(), p = n => String(n).padStart(2,'0');
+    document.getElementById('clock').textContent =
+      `Atualizado em ${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}` +
+      ` - ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  })();
+
+  /* Carrossel — somente manual */
+  const track = document.getElementById('track');
+  const dotsEl = document.getElementById('dotsEl');
+  const slides = track.querySelectorAll('.slide');
+  const N = slides.length;
+  let cur = 0, sx = 0;
+
+  slides.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' on' : '');
+    d.addEventListener('click', () => go(i));
+    dotsEl.appendChild(d);
+  });
+
+  function go(i) {
+    cur = i;
+    track.style.transform = `translateX(-${i*100}%)`;
+    dotsEl.querySelectorAll('.dot').forEach((d,j) => d.classList.toggle('on', j===i));
+  }
+
+  track.addEventListener('touchstart', e => { sx = e.touches[0].clientX; });
+  track.addEventListener('touchend', e => {
+    const dx = sx - e.changedTouches[0].clientX;
+    if (dx >  50) go(Math.min(cur+1, N-1));
+    if (dx < -50) go(Math.max(cur-1, 0));
+  });
+</script>
+</body>
+</html>
